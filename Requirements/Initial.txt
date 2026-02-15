@@ -1,0 +1,187 @@
+Product: Design Balance (MVP)
+1. Objective
+
+Deliver a one-minute interactive browser experience that teaches and evaluates visual design intuition using 4 core principles:
+
+Balance
+
+Alignment
+
+White Space
+
+Emphasis
+
+2. Scope (MVP Only)
+Included
+
+Single page app
+
+6–8 geometric shapes
+
+Random non-overlapping placement
+
+Drag functionality
+
+Real-time scoring
+
+Reset/randomize button
+
+Visual feedback system
+
+Excluded
+
+Accounts
+
+Leaderboards
+
+Tutorials
+
+Multi-level progression
+
+Sound effects
+
+3. Functional Requirements
+FR1 — Load Performance
+
+Page fully interactive under 1.5s
+
+No heavy libraries
+
+FR2 — Shape Generation
+
+6–8 shapes
+
+2 types: circle + rounded rectangle
+
+Size range: 60–130px
+
+Spawn within safe bounds
+
+No overlap at load
+
+FR3 — Interaction
+
+Pointer events
+
+Smooth drag
+
+Works on touch + desktop
+
+FR4 — Scoring Engine
+
+Score formula:
+
+Final Score =
+  Balance   × 0.40
++ Alignment × 0.25
++ WhiteSpace× 0.20
++ Emphasis  × 0.15
+
+
+Scoring rules:
+
+Center stacking must score low
+
+Overlap heavily penalized
+
+Clear focal point required for >85%
+
+Perfect symmetry without emphasis <100%
+
+FR5 — Feedback Mapping
+Principle	UI Effect
+Balance	Canvas stability
+Alignment	Snap/resistance
+White Space	Shadow density
+Emphasis	Subtle scale hierarchy
+
+Final score affects background calmness.
+
+FR6 — Score Display
+
+Bottom-center
+
+Percentage
+
+Real-time
+
+No principle breakdown
+
+FR7 — Reset
+
+“Randomize” button
+
+New layout
+
+Score resets
+
+4. Non-Functional Requirements
+NFR1 — Performance
+
+60fps interaction
+
+No layout shift
+
+NFR2 — Responsiveness
+
+Works 320px to desktop widescreen
+
+NFR3 — Simplicity
+
+Max 3 UI elements visible
+
+No instructional overlays
+
+5. UX Principles
+
+No red/green validation
+
+No win screen
+
+No timer visible
+
+Calm design language
+
+Self-discovery learning
+
+6. Technical Stack
+
+HTML
+
+CSS
+
+Vanilla JS
+
+No frameworks required
+
+Optional (v2):
+
+Canvas API
+
+GSAP (motion refinement)
+
+7. Acceptance Criteria
+
+Dragging everything to center → <40%
+
+Asymmetrical balanced layout → >85%
+
+Overlap → heavy penalty
+
+One dominant shape → higher emphasis score
+
+No instructions needed to understand goal
+
+8. Post-MVP Roadmap
+
+Phase 2:
+
+Share score button
+
+Daily challenge layout
+
+Phase 3:
+
+Recruiter test mode
+
+Educational mode with breakdown
