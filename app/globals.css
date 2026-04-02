@@ -1,0 +1,312 @@
+:root {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-space-grotesk);
+  color: hsl(27 30% 14%);
+  background:
+    radial-gradient(circle at top, hsl(40 90% 90% / 0.8), transparent 30%),
+    radial-gradient(circle at bottom left, hsl(14 90% 82% / 0.55), transparent 28%),
+    linear-gradient(160deg, hsl(40 75% 95%), hsl(22 82% 92%));
+}
+
+.game-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.topbar,
+.bottombar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: hsl(20 22% 16%);
+  color: hsl(34 100% 95%);
+  box-shadow: 0 18px 40px -28px hsl(20 40% 10% / 0.75);
+}
+
+.topbar-timer {
+  text-align: center;
+}
+
+.topbar-block {
+  display: grid;
+  gap: 4px;
+}
+
+.topbar strong,
+.bottombar strong {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+.text-button,
+.primary-button,
+.secondary-button,
+.shape-button {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.text-button {
+  justify-self: end;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: hsl(42 100% 72% / 0.65);
+  text-underline-offset: 0.22em;
+}
+
+.canvas-card {
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 34px;
+  background: linear-gradient(180deg, hsl(38 100% 98%), hsl(28 72% 94%));
+  border: 1px solid hsl(24 64% 80%);
+  box-shadow:
+    0 28px 80px -48px hsl(24 45% 20% / 0.7),
+    inset 0 1px 0 hsl(0 0% 100% / 0.88);
+  min-height: min(72vh, 820px);
+}
+
+.shape-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 36px);
+  align-items: start;
+}
+
+.shape-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.shape-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.shape-button {
+  display: grid;
+  place-items: center;
+  width: min(22vw, 220px);
+  height: min(22vw, 220px);
+  min-width: 120px;
+  min-height: 120px;
+  border: 2px solid hsl(24 28% 34% / 0.16);
+  background: hsl(0 0% 100%);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  box-shadow: 0 18px 40px -28px hsl(20 30% 16% / 0.55);
+}
+
+.shape-button:hover {
+  transform: translateY(-2px);
+  border-color: hsl(22 70% 52% / 0.4);
+}
+
+.shape-circle {
+  border-radius: 999px;
+}
+
+.shape-square {
+  border-radius: 24px;
+}
+
+.shape-triangle {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.triangle-fill {
+  width: 0;
+  height: 0;
+  border-left: min(11vw, 110px) solid transparent;
+  border-right: min(11vw, 110px) solid transparent;
+  border-bottom: min(19vw, 190px) solid var(--triangle-color);
+  filter: drop-shadow(0 16px 28px hsl(20 30% 16% / 0.22));
+}
+
+.primary-shape {
+  cursor: default;
+}
+
+.shape-meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: hsl(26 20% 34%);
+}
+
+.native-picker {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.round-actions {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.primary-button {
+  border: 1px solid hsl(16 62% 46%);
+  background: linear-gradient(160deg, hsl(15 86% 58%), hsl(30 86% 54%));
+  color: hsl(30 100% 98%);
+}
+
+.secondary-button {
+  border: 1px solid hsl(26 34% 74%);
+  background: hsl(0 0% 100% / 0.8);
+  color: hsl(24 36% 20%);
+}
+
+.score-panel,
+.feedback-card,
+.about-card,
+.running-score {
+  border-radius: 24px;
+}
+
+.score-panel {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 180px;
+  padding: 16px 20px;
+  background: hsl(0 0% 100% / 0.72);
+  border: 1px solid hsl(26 38% 78%);
+}
+
+.score-panel strong,
+.running-score strong {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+.score-note {
+  font-size: 0.9rem;
+  color: hsl(24 18% 36%);
+}
+
+.feedback-card,
+.about-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  background: hsl(0 0% 100% / 0.66);
+  border: 1px solid hsl(26 36% 78%);
+  line-height: 1.65;
+}
+
+.feedback-card p,
+.about-card p {
+  margin: 0;
+}
+
+.running-score {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 18px;
+}
+
+.timer {
+  color: inherit;
+}
+
+.timer.urgent {
+  color: hsl(7 88% 68%);
+}
+
+@media (max-width: 860px) {
+  .topbar,
+  .bottombar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .text-button {
+    justify-self: center;
+  }
+
+  .shape-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shape-button {
+    width: min(52vw, 220px);
+    height: min(52vw, 220px);
+  }
+
+  .triangle-fill {
+    border-left-width: min(24vw, 110px);
+    border-right-width: min(24vw, 110px);
+    border-bottom-width: min(40vw, 190px);
+  }
+}
+
+@media (max-width: 520px) {
+  .game-shell {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .canvas-card,
+  .topbar,
+  .bottombar {
+    border-radius: 22px;
+  }
+}

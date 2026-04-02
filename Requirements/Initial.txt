@@ -1,187 +1,122 @@
-Product: Design Balance (MVP)
-1. Objective
-
-Deliver a one-minute interactive browser experience that teaches and evaluates visual design intuition using 4 core principles:
-
-Balance
-
-Alignment
-
-White Space
-
-Emphasis
-
-2. Scope (MVP Only)
-Included
-
-Single page app
-
-6–8 geometric shapes
-
-Random non-overlapping placement
-
-Drag functionality
-
-Real-time scoring
-
-Reset/randomize button
-
-Visual feedback system
-
-Excluded
-
-Accounts
-
-Leaderboards
-
-Tutorials
-
-Multi-level progression
-
-Sound effects
-
-3. Functional Requirements
-FR1 — Load Performance
-
-Page fully interactive under 1.5s
-
-No heavy libraries
-
-FR2 — Shape Generation
-
-6–8 shapes
-
-2 types: circle + rounded rectangle
-
-Size range: 60–130px
-
-Spawn within safe bounds
-
-No overlap at load
-
-FR3 — Interaction
-
-Pointer events
-
-Smooth drag
-
-Works on touch + desktop
-
-FR4 — Scoring Engine
-
-Score formula:
-
-Final Score =
-  Balance   × 0.40
-+ Alignment × 0.25
-+ WhiteSpace× 0.20
-+ Emphasis  × 0.15
-
-
-Scoring rules:
-
-Center stacking must score low
-
-Overlap heavily penalized
-
-Clear focal point required for >85%
-
-Perfect symmetry without emphasis <100%
-
-FR5 — Feedback Mapping
-Principle	UI Effect
-Balance	Canvas stability
-Alignment	Snap/resistance
-White Space	Shadow density
-Emphasis	Subtle scale hierarchy
-
-Final score affects background calmness.
-
-FR6 — Score Display
-
-Bottom-center
-
-Percentage
-
-Real-time
-
-No principle breakdown
-
-FR7 — Reset
-
-“Randomize” button
-
-New layout
-
-Score resets
-
-4. Non-Functional Requirements
-NFR1 — Performance
-
-60fps interaction
-
-No layout shift
-
-NFR2 — Responsiveness
-
-Works 320px to desktop widescreen
-
-NFR3 — Simplicity
-
-Max 3 UI elements visible
-
-No instructional overlays
-
-5. UX Principles
-
-No red/green validation
-
-No win screen
-
-No timer visible
-
-Calm design language
-
-Self-discovery learning
-
-6. Technical Stack
-
-HTML
-
-CSS
-
-Vanilla JS
-
-No frameworks required
-
-Optional (v2):
-
-Canvas API
-
-GSAP (motion refinement)
-
-7. Acceptance Criteria
-
-Dragging everything to center → <40%
-
-Asymmetrical balanced layout → >85%
-
-Overlap → heavy penalty
-
-One dominant shape → higher emphasis score
-
-No instructions needed to understand goal
-
-8. Post-MVP Roadmap
-
-Phase 2:
-
-Share score button
-
-Daily challenge layout
-
-Phase 3:
-
-Recruiter test mode
-
-Educational mode with breakdown
+01
+Overview
+Design Balance is a browser-based interactive design exercise that teaches visual composition through direct manipulation. Players arrange a randomized set of coloured shapes on a canvas and receive a live score based on core layout principles: balance, alignment, white space, and emphasis.
+
+02
+Experience Flow
+Player lands directly on the composition screen
+A random layout of 6 to 8 shapes is generated on the stage
+Player drags shapes freely around the canvas to improve the composition
+Score updates live while the player is arranging the layout
+Background mood and shape emphasis respond to the current score
+Player can click Randomize at any time to generate a new composition challenge
+
+03
+Interaction Model
+All shape movement is direct manipulation using pointer input
+Shapes can be dragged within the bounds of the stage
+Dragged shapes cannot move outside the safe padded area of the canvas
+Movement includes light alignment assistance:
+Nearby centres and edges gently resist toward alignment targets
+Very close alignment targets snap into place
+Shapes may overlap, but overlap is treated as a scoring penalty
+
+04
+Scoring System
+4.1 Total Score
+Total score is displayed as a percentage from 0 to 100
+Score updates continuously as the player moves shapes
+
+4.2 Weighted Principles
+Balance: 40%
+Alignment: 25%
+White space: 20%
+Emphasis: 15%
+
+4.3 Balance
+Measures how evenly visual mass is distributed across the canvas
+Uses shape area as visual mass
+Evaluates centre-of-mass distance from the stage centre
+Evaluates how evenly mass is distributed across the four quadrants
+
+4.4 Alignment
+Rewards meaningful alignment between shape centres and edges
+Checks alignment against:
+Stage horizontal and vertical centre lines
+Other shape left edges
+Other shape top edges
+Other shape right edges
+Other shape bottom edges
+Other shape horizontal centres
+Other shape vertical centres
+
+4.5 White Space
+Rewards comfortable spacing and healthy overall fill ratio
+Penalizes clutter, crowding, and excessive centre stacking
+Penalizes overlaps between shapes
+Target composition density is approximately light-to-moderate rather than full canvas coverage
+
+4.6 Emphasis
+Rewards having one dominant focal element
+Measures size contrast between the largest and second-largest shapes
+Also considers how much of the total composition area the dominant shape controls
+
+4.7 Penalties and Caps
+Overlapping shapes reduce the score significantly
+Heavy overlap can cap the total score at a low range
+Low emphasis can reduce otherwise strong layouts
+Very high balance without enough emphasis should not produce a near-perfect score
+
+05
+Visual Feedback
+The score is shown prominently in the HUD
+Canvas mood shifts in response to the score:
+Higher scores create a calmer, more refined background
+Lower scores create a slightly heavier, more tense atmosphere
+Stage tilt responds subtly to compositional imbalance
+The dominant shape receives stronger visual emphasis as emphasis score improves
+Shadow intensity changes based on perceived crowding and white space quality
+
+06
+Stage and Shape Rules
+Stage is a single large composition area intended to fill most of the viewport
+Shape count per round: 6 to 8
+Shapes are randomly generated as circles or rounded rectangles
+Shape sizes vary within a controlled range to create compositional variety
+Shapes use a fixed curated colour palette
+Initial randomized layouts try to avoid overlap
+
+07
+Interface Layout
+Main area:
+Large bordered stage for arranging shapes
+
+HUD:
+Randomize button
+Live score output
+
+There is no timer, no submit step, and no multi-screen flow in the current version
+
+08
+Technical Requirements
+Platform: Web browser
+Framework: Next.js App Router
+Rendering: React client component for the interactive experience
+Styling: Global CSS
+Font: Space Grotesk via next/font
+Primary files:
+app/layout.jsx
+app/page.jsx
+app/globals.css
+components/BalanceExperience.jsx
+
+09
+Out of Scope For Current Version
+Accounts or saved progress
+Backend services
+Multiple design principles as separate game modes
+Manual shape creation or deletion by the player
+Textual feedback or educational explanation panels
+Timed play
+Audio
+Leaderboard or progression system
